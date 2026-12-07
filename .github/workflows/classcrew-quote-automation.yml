@@ -493,6 +493,7 @@ jobs:
       # 21. UPDATE HTML PAGE
       # ============================================================
 
+      
       - name: Update quote board
         run: |
           python3 - <<'PY'
@@ -543,21 +544,21 @@ jobs:
 
           for key, value in replacements.items():
 
-          pattern = rf"(?m)^(const {re.escape(key)}\s*=\s*).*$"
+              pattern = rf"(?m)^(const {re.escape(key)}\s*=\s*).*$"
 
-          updated_html, count = re.subn(
-            pattern,
-            lambda match: match.group(1) + value + ";",
-            html,
-            count=1
-          )
+              updated_html, count = re.subn(
+                  pattern,
+                  lambda match: match.group(1) + value + ";",
+                  html,
+                  count=1
+              )
 
-          if count != 1:
-            raise SystemExit(
-              f"Missing or invalid HTML marker: {key}"
-          )
+              if count != 1:
+                  raise SystemExit(
+                      f"Missing or invalid HTML marker: {key}"
+                  )
 
-          html = updated_html
+              html = updated_html
 
           page.write_text(
               html,
@@ -567,7 +568,7 @@ jobs:
           print(
               "Quote board updated successfully."
           )
-          
+          PY
 
       # ============================================================
       # 22. VALIDATE HTML
