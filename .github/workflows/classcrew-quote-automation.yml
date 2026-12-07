@@ -543,7 +543,7 @@ jobs:
 
           for key, value in replacements.items():
 
-              pattern = rf"const {key} = .*?;"
+              pattern = rf"(?m)^(const {re.escape(key)}\s*=\s*).*$"
 
               if not re.search(
                   pattern,
