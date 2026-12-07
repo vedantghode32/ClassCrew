@@ -543,22 +543,21 @@ jobs:
 
           for key, value in replacements.items():
 
-              pattern = rf"const {key} = .*?;"
+          pattern = rf"(?m)^(const {re.escape(key)}\s*=\s*).*$"
 
-              if not re.search(
-                  pattern,
-                  html
-              ):
-                  raise SystemExit(
-                      f"Missing HTML marker: {key}"
-                  )
+          updated_html, count = re.subn(
+            pattern,
+            lambda match: match.group(1) + value + ";",
+            html,
+            count=1
+          )
 
-              html = re.sub(
-                  pattern,
-                  f"const {key} = {value};",
-                  html,
-                  count=1
-              )
+          if count != 1:
+            raise SystemExit(
+              f"Missing or invalid HTML marker: {key}"
+          )
+
+          html = updated_html
 
           page.write_text(
               html,
@@ -568,7 +567,7 @@ jobs:
           print(
               "Quote board updated successfully."
           )
-          PY
+          
 
       # ============================================================
       # 22. VALIDATE HTML
